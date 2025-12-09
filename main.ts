@@ -131,7 +131,7 @@ class SettingTab extends PluginSettingTab {
 		const {containerEl} = this;
 
 		containerEl.empty();
-		new Setting(containerEl).setName("Annot Extractor settings").setHeading();
+		new Setting(containerEl).setName("Folder path configurations").setHeading();
 
 
 
