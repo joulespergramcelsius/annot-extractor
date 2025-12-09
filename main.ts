@@ -21,11 +21,11 @@ export default class Annot_Extractor extends Plugin {
 	async onload() {
 		await this.loadSettings();
 		
-		console.log('loading plugin');
+		//console.log('loading plugin');
 
 		this.addCommand({
   			id: "extract-pdf-annotations",
-  			name: "Extract PDF Annotations",
+  			name: "Extract PDF annotations",
   			callback: async () => {
     	//Let the user pick a PDF
     			const file = await this.pickFile(".pdf");
@@ -88,9 +88,9 @@ export default class Annot_Extractor extends Plugin {
 		this.addSettingTab(new SettingTab(this.app, this));
 
 		
-		this.registerDomEvent(document, 'click', (evt: MouseEvent) => {
-			console.log('click', evt);
-		});
+		//this.registerDomEvent(document, 'click', (evt: MouseEvent) => {
+			//console.log('click', evt);
+		//});
 
 		
 	}
@@ -131,15 +131,16 @@ class SettingTab extends PluginSettingTab {
 		const {containerEl} = this;
 
 		containerEl.empty();
-		containerEl.createEl("h2", { text: "Annot Extractor Settings" });
+		new Setting(containerEl).setName("Annot Extractor settings").setHeading();
+
 
 
 		new Setting(containerEl)
-      		.setName("Attachments Folder Path")
+      		.setName("Attachments folder path")
       		.setDesc(
 				createFragment((frag) => {
-					frag.createEl("div",{ text: "Folder path to save PDFs. Leave empty for vault root."});
-					frag.createEl("div",{ text: "Example: Attachment/PDF_files"});
+					frag.createEl("div",{ text: "Folder path to save PDFs — leave empty for vault root."});
+					frag.createEl("div",{ text: "Example: `Attachment/PDF_files`"});
 				})
         		
       		)
@@ -155,11 +156,11 @@ class SettingTab extends PluginSettingTab {
 
 
 		new Setting(containerEl)
-      		.setName("Output Folder Path")
+      		.setName("Output folder path")
       		.setDesc(
 				createFragment((frag) => {
-					frag.createEl("div",{ text: "Folder path to save generated annotation notes. Leave empty for vault root."});
-					frag.createEl("div",{ text: "Example: Notes/PDF_notes"});
+					frag.createEl("div",{ text: "Folder path to save generated annotation notes — leave empty for vault root."});
+					frag.createEl("div",{ text: "Example: `Notes/PDF_notes`"});
 				})
         		
       		)
